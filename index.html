@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at 'sha256-vsE+nSyTOPQcShZtKOTEb9Vif/but/EGGaEH4SgzDDA=' 'sha256-JgH4LXxpMIgW4PeSWcYbdFD6BmewciYShl6NvYJVzxw='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://rvconcerts.goatcounter.com; connect-src https://rvconcerts.goatcounter.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at 'sha256-vsE+nSyTOPQcShZtKOTEb9Vif/but/EGGaEH4SgzDDA=' 'sha256-0do5FBC11VX6sNSQ6fpbjr3toAi6i99gKddZEIvCj/8='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://rvconcerts.goatcounter.com; connect-src https://rvconcerts.goatcounter.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Red Velvet Concert Archive</title>
@@ -1528,7 +1528,7 @@ function renderSig(){
   $("#sigs").innerHTML=TOURS.filter(visible).map(t=>{const g=SIG[t.id];
     const head=`<span class="yr">${t.yrs}</span><span class="tn"><a href="#${t.id}">${esc(t.name)}</a><small><span class="dot" style="background:${whoBg(t.who)}"></span>${esc(WHO[t.who].zh)} · ${esc(TR(t.typeLabel))}</small></span>`;
     if(!g.song)return `<li class="sig none">${head}<span class="song"><b>${LG("未查到紀錄","No record found")}</b><p>${esc(TR(g.note)||LG("該場나무위키條目沒有寫開場信號曲。","The show's Namuwiki article doesn't name a start-signal song."))}</p></span></li>`;
-    const k=keyOf(g.song),a=albumOf(k),n=sungIn(t,k),tot=shows(t).length;
+    const k=keyOf(g.song),a=albumOf(k),n=sungIn(t,k),tot=shows(t).filter(r=>r[0]<=todayIso()).length;
     const changed=t.who==="rv"&&prev&&prev!==g.song;if(t.who==="rv")prev=g.song;
     return `<li class="sig">${head}<span class="song">${changed?`<span class="chg">${LG("信號曲首次更換","First change of signal song")}</span>`:""}<b>${esc(g.song)}</b>
       <span class="meta">${a?`<span>${LG(`收錄於 ${esc(a.n)}（${a.d.slice(0,4)}）`,`From ${esc(a.n)} (${a.d.slice(0,4)})`)}</span>`:""}<span class="badge${g.src==="ok"?" ok":""}">${g.src==="ok"?LG("明確記載","Documented"):LG("依慣例","By tradition")}</span><span>${n?LG(`本巡演也唱了 ${n}/${tot} 場`,`Also performed at ${n}/${tot} shows`):LG("本巡演沒有演唱","Not performed on this tour")}</span></span>
